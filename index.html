@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gayatri Bandagale | Data Analyst Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg:#080d1d;
+    --card:rgba(24,29,58,.78);
+    --purple:#a879ff;
+    --blue:#55b9ff;
+    --text:#f4f3ff;
+    --muted:#a6adc5;
+    --border:rgba(163,139,255,.2);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    background:
+    radial-gradient(ellipse at 0% 10%,#30134d 0%,transparent 38%),
+    radial-gradient(ellipse at 100% 55%,#092e52 0%,transparent 38%),
+    var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit;}
+.container {width:min(1200px,90%);margin:auto;}
+
+section {
+    padding:110px 0 65px;
+    scroll-margin-top:80px;
+}
+
+.gradient-text {
+    background:linear-gradient(100deg,#c18aff,#68bfff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.section-tag {
+    color:var(--purple);
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+    font-weight:700;
+}
+
+.section-heading {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(34px,5vw,52px);
+    line-height:1.13;
+    margin-bottom:18px;
+}
+
+.section-description {
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+    font-size:14px;
+}
+
+/* NAVBAR */
+
+header {
+    position:fixed;
+    top:14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1200px,92%);
+    z-index:1000;
+    background:rgba(8,12,29,.92);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.navbar {
+    height:65px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:14px;
+}
+
+.logo-icon {
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    display:grid;
+    place-items:center;
+    color:#090d20;
+    font-weight:800;
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-links a {
+    font-size:12px;
+    color:var(--muted);
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {color:var(--purple);}
+
+.resume-btn,.primary-btn {
+    background:linear-gradient(110deg,var(--purple),var(--blue));
+    color:#090d20;
+    padding:11px 19px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.resume-btn:hover,.primary-btn:hover {
+    transform:translateY(-4px);
+    box-shadow:0 0 25px rgba(168,121,255,.5);
+}
+
+.menu-btn {display:none;cursor:pointer;font-size:22px;}
+
+/* CARDS AND HOVER ANIMATION */
+
+.card {
+    background:linear-gradient(140deg,rgba(39,30,73,.88),rgba(12,36,64,.86));
+    border:1px solid var(--border);
+    border-radius:20px;
+    transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease;
+    position:relative;
+}
+
+.card:hover {
+    transform:translateY(-10px) scale(1.015);
+    border-color:var(--purple);
+    box-shadow:0 15px 45px rgba(168,121,255,.2),
+               0 0 18px rgba(85,185,255,.1);
+}
+
+/* TOOLTIP POPUP */
+
+[data-tooltip] {position:relative;}
+
+[data-tooltip]::after {
+    content:attr(data-tooltip);
+    position:absolute;
+    bottom:calc(100% + 12px);
+    left:50%;
+    transform:translate(-50%,10px);
+    background:#171d38;
+    border:1px solid var(--purple);
+    color:white;
+    padding:9px 13px;
+    border-radius:9px;
+    font-size:11px;
+    white-space:nowrap;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:20;
+    pointer-events:none;
+    box-shadow:0 5px 25px rgba(0,0,0,.3);
+}
+
+[data-tooltip]:hover::after {
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%,0);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* HOME */
+
+#home {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:130px;
+}
+
+.hero {
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:60px;
+}
+
+.availability {
+    display:inline-block;
+    padding:9px 15px;
+    border:1px solid var(--border);
+    background:rgba(168,121,255,.1);
+    color:#c6a6ff;
+    border-radius:30px;
+    font-size:11px;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(48px,7vw,78px);
+    line-height:1.02;
+    margin:15px 0 22px;
+}
+
+.hero h3 {font-size:17px;font-weight:500;margin-bottom:22px;}
+
+.hero-description {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+    max-width:540px;
+}
+
+.hero-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+    margin:30px 0;
+}
+
+.secondary-btn {
+    padding:11px 18px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    font-size:12px;
+    transition:.3s;
+}
+
+.secondary-btn:hover {
+    background:rgba(168,121,255,.15);
+    border-color:var(--purple);
+}
+
+.social-links {display:flex;gap:22px;flex-wrap:wrap;}
+.social-links a {color:var(--muted);font-size:13px;}
+.social-links a:hover {color:var(--purple);}
+
+.hero-image {
+    position:relative;
+    max-width:360px;
+    margin:auto;
+    animation:float 5s ease-in-out infinite;
+}
+
+.profile-photo {
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    object-position:center;
+    border-radius:25px;
+    border:2px solid rgba(168,121,255,.6);
+    box-shadow:0 0 50px rgba(102,94,255,.25);
+}
+
+.photo-placeholder {
+    height:420px;
+    border-radius:25px;
+    border:2px solid var(--purple);
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#351b5b,#102b49);
+    font-size:65px;
+    font-weight:800;
+}
+
+.floating-label {
+    position:absolute;
+    background:rgba(10,16,37,.96);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 15px;
+    font-size:11px;
+}
+
+/* WORKING WITH - TOP LEFT */
+.label-top {
+    top: 20px;
+    left: -10px;
+    right: auto;
+}
+
+/* EDUCATION - BOTTOM RIGHT */
+.label-bottom {
+    bottom: 20px;
+    right: -10px;
+    left: auto;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-13px);}
+}
+
+/* ABOUT */
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:25px;
+    margin-top:45px;
+}
+
+.about-content {
+    padding:32px;
+    line-height:1.9;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.about-content p {margin-bottom:20px;}
+
+.info-grid {display:grid;gap:15px;}
+.info-card {padding:22px;}
+
+.info-icon {
+    width:38px;height:38px;
+    display:grid;place-items:center;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    color:#0a1020;margin-bottom:15px;
+}
+
+.info-card small {color:var(--purple);letter-spacing:2px;font-size:9px;font-weight:700;}
+.info-card h3 {font-size:15px;margin:7px 0;}
+.info-card p {font-size:12px;color:var(--muted);}
+
+/* SKILLS */
+
+.skills-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-top:40px;
+}
+
+.skill-card {padding:23px;}
+
+.skill-title {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:13px;
+}
+
+.skill-title h3 {font-size:15px;}
+.skill-title i {color:var(--blue);}
+.skill-card p {font-size:11px;color:var(--muted);margin-bottom:18px;}
+
+.progress {
+    width:100%;
+    height:5px;
+    background:#28314c;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress span {
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,var(--purple),var(--blue));
+    border-radius:10px;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 1.3s ease;
+}
+
+.skill-card .progress span {
+    transform: scaleX(1);
+}
+
+.level {
+    display:flex;
+    justify-content:space-between;
+    margin-top:9px;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.tech-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+    align-items:center;
+}
+
+.tech-list span {
+    border:1px solid var(--border);
+    padding:10px 16px;
+    border-radius:30px;
+    font-size:12px;
+    color:var(--muted);
+    transition:.3s;
+}
+
+.tech-list span:hover {
+    color:white;
+    background:rgba(168,121,255,.18);
+    border-color:var(--purple);
+    transform:translateY(-5px);
+}
+
+/* PROJECTS */
+
+.projects-list {display:grid;gap:25px;margin-top:45px;}
+
+.project-feature {
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    overflow:hidden;
+}
+
+.project-art {
+    min-height:260px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,rgba(75,35,122,.5),rgba(12,39,75,.5));
+    font-size:75px;
+    color:#b38aff;
+}
+
+.project-info {padding:30px;}
+.project-type {color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:700;}
+.project-info h3 {font-size:24px;margin:12px 0;font-family:'Space Grotesk',sans-serif;}
+.project-info p {color:var(--muted);font-size:13px;line-height:1.8;}
+.project-info h4 {font-size:12px;margin:18px 0 10px;}
+.project-info ul {list-style:none;}
+.project-info li {color:var(--muted);font-size:12px;margin:9px 0;}
+.project-info li i {color:var(--blue);margin-right:8px;}
+
+.project-tags {display:flex;gap:8px;flex-wrap:wrap;margin-top:17px;}
+.project-tags span {
+    background:rgba(168,121,255,.13);
+    border:1px solid var(--border);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.github-heading {margin:65px 0 10px;font-size:24px;}
+
+.github-profile {
+    display:inline-block;
+    color:var(--blue);
+    margin-bottom:25px;
+    font-size:13px;
+}
+
+.mini-projects {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.mini-card {padding:23px;min-height:180px;}
+.mini-card small {color:var(--purple);font-size:9px;letter-spacing:1.5px;}
+.mini-card h3 {font-size:15px;margin:15px 0;line-height:1.5;}
+.mini-card a {font-size:12px;color:var(--blue);}
+.mini-card a:hover {color:var(--purple);}
+
+
+/* CERTIFICATIONS SECTION */
+
+#certifications .container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+#certifications .section-tag {
+    color: var(--purple);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+#certifications .section-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.13;
+    margin-bottom: 18px;
+}
+
+#certifications .section-description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    font-size: 14px;
+}
+
+
+/* CERTIFICATES */
+
+.certificate-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+    margin-top:40px;
+}
+
+.certificate-card {
+    padding:23px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.certificate-card i {
+    width:45px;height:45px;
+    flex-shrink:0;
+    display:grid;place-items:center;
+    border-radius:12px;
+    background:rgba(168,121,255,.2);
+    color:var(--purple);
+}
+
+.certificate-card small {color:var(--blue);font-size:9px;letter-spacing:1px;}
+.certificate-card h3 {font-size:14px;margin-top:6px;}
+.certificate-card p {color:var(--muted);font-size:11px;margin-top:5px;}
+
+.certificate-card a {
+    display:block;
+    color:var(--blue);
+    font-size:11px;
+    margin-top:10px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:25px;
+    margin-top:40px;
+}
+
+.contact-left {display:grid;gap:13px;align-content:start;}
+
+.contact-item {
+    padding:20px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.contact-item i {color:var(--purple);font-size:20px;}
+.contact-item small {color:var(--blue);font-size:9px;letter-spacing:2px;}
+.contact-item p {font-size:13px;margin-top:5px;overflow-wrap:anywhere;}
+
+.contact-form {padding:30px;}
+.contact-form h3 {font-size:22px;margin-bottom:25px;}
+
+.form-row {display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+
+.contact-form label {display:block;font-size:11px;margin-bottom:8px;}
+
+.contact-form input,.contact-form textarea {
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:rgba(5,12,30,.8);
+    color:white;
+    font-family:inherit;
+    outline:none;
+    margin-bottom:18px;
+}
+
+.contact-form input:focus,.contact-form textarea:focus {border-color:var(--purple);}
+.contact-form textarea {min-height:140px;resize:vertical;}
+
+.form-note {font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6;}
+
+/* FOOTER */
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    margin-top: 70px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-content h3 {
+    font-size: 16px;
+}
+
+.footer-content p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+
+.footer-social a {
+    color: var(--muted);
+    transition: .3s;
+}
+
+.footer-social a:hover {
+    color: var(--purple);
+}
+
+@media(max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .skills-grid {grid-template-columns:repeat(2,1fr);}
+    .mini-projects {grid-template-columns:repeat(2,1fr);}
+    .hero {gap:30px;}
+}
+
+@media(max-width:650px) {
+    header {width:94%;}
+    .navbar {height:58px;}
+    .menu-btn {display:block;}
+
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:67px;left:0;
+        width:100%;
+        padding:22px;
+        background:#11162e;
+        border:1px solid var(--border);
+        border-radius:15px;
+        flex-direction:column;
+        gap:22px;
+    }
+
+    .nav-links.show {display:flex;}
+    .resume-btn {display:none;}
+
+    section {padding:85px 0 40px;}
+    #home {padding-top:120px;}
+
+    .hero {grid-template-columns:1fr;}
+    .hero-image {max-width:290px;}
+    .profile-photo,.photo-placeholder {height:350px;}
+
+    .about-grid,.project-feature,.contact-grid {grid-template-columns:1fr;}
+    .skills-grid,.certificate-grid {grid-template-columns:1fr;}
+    .project-art {min-height:190px;}
+    .mini-projects {grid-template-columns:repeat(2,1fr);}
+    .form-row {grid-template-columns:1fr;gap:0;}
+    
+}
+
+@media(max-width:380px) {
+    .mini-projects {grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar container">
+    <a href="#home" class="logo">
+        <span class="logo-icon">GB</span>
+        Gayatri Bandagale
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <a href="./Resume.pdf" target="_blank" class="resume-btn">
+    <i class="fa-solid fa-download"></i> Resume
+</a>
+    <i class="fa-solid fa-bars menu-btn" id="menuBtn"></i>
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+<div class="container hero">
+
+    <div class="hero-content ">
+        <span class="availability">
+            <i class="fa-solid fa-circle"></i>
+            Open to Data Science & AI opportunities
+        </span>
+
+        <p style="color:var(--muted);font-size:19px;">Hi, I'm</p>
+
+        <h1><span class="gradient-text">Gayatri</span><br>Bandagale</h1>
+
+        <h3>Computer Science Graduate | Aspiring Data Scientist</h3>
+
+        <p class="hero-description">
+            I'm passionate about turning raw data into clear, useful insights.
+            I work with Python, SQL and data visualization tools,
+            building practical projects while growing towards a career
+            in Data Science, Analytics and AI.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-btn">View Projects <i class="fa-solid fa-arrow-down"></i></a>
+            <a href="Resume.pdf" download class="secondary-btn"><i class="fa-solid fa-download"></i> Download Resume</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/gayatri-bandagale-843882401" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/gayatribandagale11" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="#contact"><i class="fa-solid fa-location-dot"></i> Navi Mumbai, India</a>
+        </div>
+    </div>
+
+    <div class="hero-image ">
+        <img src="mypic.jpg" alt="Gayatri Bandagale" class="profile-photo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
+        <div class="photo-placeholder" style="display:none;">GB</div>
+
+        <div class="floating-label label-top">
+            <small style="color:var(--blue)">WORKING WITH</small>
+            <p>Python · SQL · Power BI</p>
+        </div>
+
+        <div class="floating-label label-bottom">
+            <small style="color:var(--purple)">EDUCATION</small>
+            <p>B.Sc. Computer Science</p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <p class="section-tag ">— ABOUT ME</p>
+
+    <h2 class="section-heading ">
+        Curious about data,<br>
+        serious about <span class="gradient-text">learning.</span>
+    </h2>
+
+    <div class="about-grid">
+
+        <div class="card about-content ">
+            <p>I'm Gayatri, a Computer Science graduate based in Navi Mumbai. I'm interested in the world of data, statistics and software — understanding how information can solve real problems.</p>
+            <p>My learning so far has been hands-on. I analyse data using Python, Pandas and Matplotlib, write SQL against relational databases, and build dashboards using Excel and Power BI.</p>
+            <p>I've also completed practical projects and a remote internship with CodeAlpha, exploring machine learning, data analysis and real-world problem solving.</p>
+            <p>My goal is to grow into a Data Scientist and work on meaningful projects where I can keep learning and contribute real value.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="card info-card " data-tooltip="My academic background">
+                <div class="info-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <small>EDUCATION</small>
+                <h3>B.Sc. Computer Science</h3>
+                <p>Computer Science Graduate</p>
+            </div>
+
+            <div class="card info-card ">
+                <div class="info-icon"><i class="fa-solid fa-brain"></i></div>
+                <small>INTERESTS</small>
+                <h3>AI, Machine Learning & Data Analytics</h3>
+                <p>Exploring technology and its applications.</p>
+            </div>
+
+            <div class="card info-card ">
+                <div class="info-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <small>EXPERIENCE</small>
+                <h3>CodeAlpha Internship</h3>
+                <p>Remote Internship</p>
+            </div>
+
+            <div class="card info-card ">
+                <div class="info-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <small>CAREER GOAL</small>
+                <h3>Data Scientist</h3>
+                <p>Building skills through practical projects.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <p class="section-tag ">— MY SKILLS</p>
+    <h2 class="section-heading ">The tools I'm<br><span class="gradient-text">learning and using.</span></h2>
+
+    <p class="section-description ">An honest picture of my technical skills. Each project helps me improve and learn something new.</p>
+
+    <div class="skills-grid">
+
+        <div class="card skill-card " data-tooltip="Programming and analysis">
+            <div class="skill-title"><h3><i class="fa-brands fa-python"></i> Python</h3><i class="fa-solid fa-code"></i></div>
+            <p>Scripts and automation for analysis</p>
+            <div class="progress"><span style="width:90%"></span></div>
+            <div class="level"><span>90%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>SQL</h3><i class="fa-solid fa-database"></i></div>
+            <p>Queries, joins and data retrieval</p>
+            <div class="progress"><span style="width:85%"></span></div>
+            <div class="level"><span>85%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>MySQL</h3><i class="fa-solid fa-server"></i></div>
+            <p>Designing and querying databases</p>
+            <div class="progress"><span style="width:85%"></span></div>
+            <div class="level"><span>85%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Excel</h3><i class="fa-solid fa-file-excel"></i></div>
+            <p>Cleaning data and summaries</p>
+            <div class="progress"><span style="width:50%"></span></div>
+            <div class="level"><span>50%</span><span>Learning</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Power BI</h3><i class="fa-solid fa-chart-column"></i></div>
+            <p>Building basic dashboards</p>
+            <div class="progress"><span style="width:80%"></span></div>
+            <div class="level"><span>80%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Tableau</h3><i class="fa-solid fa-chart-pie"></i></div>
+            <p>Basic data dashboards</p>
+            <div class="progress"><span style="width:75%"></span></div>
+            <div class="level"><span>75%</span><span>Learning</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Pandas</h3><i class="fa-solid fa-table"></i></div>
+            <p>Cleaning and exploring datasets</p>
+            <div class="progress"><span style="width:85%"></span></div>
+            <div class="level"><span>85%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>NumPy</h3><i class="fa-solid fa-calculator"></i></div>
+            <p>Numerical work with arrays</p>
+            <div class="progress"><span style="width:80%"></span></div>
+            <div class="level"><span>80%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Matplotlib</h3><i class="fa-solid fa-chart-line"></i></div>
+            <p>Charts for finding patterns</p>
+            <div class="progress"><span style="width:80%"></span></div>
+            <div class="level"><span>80%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Java</h3><i class="fa-brands fa-java"></i></div>
+            <p>Programming fundamentals</p>
+            <div class="progress"><span style="width:85%"></span></div>
+            <div class="level"><span>85%</span><span>Practising</span></div>
+        </div>
+
+        <div class="card skill-card ">
+            <div class="skill-title"><h3>Data Visualization</h3><i class="fa-solid fa-chart-area"></i></div>
+            <p>Turning data into insights</p>
+            <div class="progress"><span style="width:70%"></span></div>
+            <div class="level"><span>70%</span><span>Learning</span></div>
+        </div>
+
+    </div>
+
+    <h3 class="github-heading ">Tools & Technologies</h3>
+
+    <div class="tech-list ">
+        <span>R Studio</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>GitHub</span>
+        <span>VS Code</span>
+        <span>NetBeans</span>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <p class="section-tag ">— MY PROJECTS</p>
+    <h2 class="section-heading ">Work that taught<br>me the <span class="gradient-text">most.</span></h2>
+    <p class="section-description ">Academic projects, database management and practical machine learning work.</p>
+
+    <div class="projects-list">
+
+        <div class="card project-feature">
+            <div class="project-art"><i class="fa-solid fa-chart-column"></i></div>
+            <div class="project-info">
+                <span class="project-type">ACADEMIC DATA ANALYSIS PROJECT</span>
+                <h3>Impact of AI Tools on Students' Learning</h3>
+                <p>An academic data analysis project exploring how students use AI tools and how that usage relates to their learning. Survey data was cleaned and explored using Python.</p>
+                <h4>What it covers</h4>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Understanding students' use of AI tools.</li>
+                    <li><i class="fa-solid fa-check"></i> Cleaning and exploring survey data with Pandas.</li>
+                    <li><i class="fa-solid fa-check"></i> Analysing student responses and patterns.</li>
+                    <li><i class="fa-solid fa-check"></i> Presenting findings through visualizations.</li>
+                </ul>
+                <div class="project-tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div>
+            </div>
+        </div>
+
+        <div class="card project-feature">
+            <div class="project-art"><i class="fa-solid fa-hospital"></i></div>
+            <div class="project-info">
+                <span class="project-type">SQL / DATABASE PROJECT</span>
+                <h3>Hospital Management System</h3>
+                <p>A relational database project designed to manage hospital records, patients, doctors, appointments, treatments and billing information using MySQL.</p>
+                <h4>What it covers</h4>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Database design and table relationships.</li>
+                    <li><i class="fa-solid fa-check"></i> Primary keys and foreign keys.</li>
+                    <li><i class="fa-solid fa-check"></i> Joins, grouping and subqueries.</li>
+                    <li><i class="fa-solid fa-check"></i> Data retrieval and reporting.</li>
+                </ul>
+                <div class="project-tags"><span>MySQL</span><span>SQL</span><span>Database Design</span></div>
+            </div>
+        </div>
+
+
+<div class="card project-feature">
+
+    <div class="project-art">
+        <i class="fa-solid fa-building-columns"></i>
+    </div>
+
+    <div class="project-info">
+        <span class="project-type">SQL / DATABASE PROJECT</span>
+
+        <h3>Banking Database Management System</h3>
+
+        <p>
+            A database project designed to manage banking information
+            including customers, accounts and transactions using MySQL.
+            It focuses on organizing financial records and retrieving
+            meaningful information through SQL queries.
+        </p>
+
+        <h4>What it covers</h4>
+
+        <ul>
+            <li><i class="fa-solid fa-check"></i> Database and table creation.</li>
+            <li><i class="fa-solid fa-check"></i> Primary keys and foreign keys.</li>
+            <li><i class="fa-solid fa-check"></i> SQL queries, joins and subqueries.</li>
+            <li><i class="fa-solid fa-check"></i> Data filtering, grouping and reporting.</li>
+        </ul>
+
+        <div class="project-tags">
+            <span>MySQL</span>
+            <span>SQL</span>
+            <span>Database Management</span>
+        </div>
+    </div>
+
+</div>
+
+
+    <h3 class="github-heading ">More on GitHub</h3>
+    <a class="github-profile" href="https://github.com/gayatribandagale11" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i> @gayatribandagale11
+    </a>
+
+    <div class="mini-projects">
+
+        <div class="card mini-card ">
+            <small>JUPYTER NOTEBOOK</small>
+            <h3>Marketing Funnel Conversion Performance Analysis</h3>
+            <a href="https://github.com/gayatribandagale11/Marketing-Funnel-Conversion-Performance-Analysis" target="_blank" rel="noopener"> <i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card ">
+            <small>TABLEAU</small>
+            <h3>Superstore Sales Analysis</h3>
+            <a href="https://github.com/gayatribandagale11/Superstore-Sales-Analysis" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card ">
+            <small>EXCEL</small>
+            <h3>Customer Retention & Churn Analysis</h3>
+            <a href="https://github.com/gayatribandagale11/Customer-Retention-Churn-Analysis-" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card">
+            <small>JUPYTER NOTEBOOK</small>
+            <h3>Car Price Prediction using Machine Learning</h3>
+            <a href="https://github.com/gayatribandagale11/Car-Price-Prediction-using-Machine-Learning" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card ">
+            <small>JUPYTER NOTEBOOK</small>
+            <h3>Sales Prediction using Python</h3>
+            <a href="https://github.com/gayatribandagale11/Sales-Prediction-using-Python" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card">
+            <small>JUPYTER NOTEBOOK</small>
+            <h3>Unemployment Analysis</h3>
+            <a href="https://github.com/gayatribandagale11/Unemployment-Analysis-Python" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card">
+            <small>PYTHON</small>
+            <h3>Iris Classification</h3>
+            <p style="font-size:11px;color:var(--muted);margin-bottom:12px;">Built during the CodeAlpha internship.</p>
+            <a href="https://github.com/gayatribandagale11/CodeAlpha_Iris_Classification" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+        </div>
+
+        <div class="card mini-card">
+            <small>HTML · CSS · JAVASCRIPT</small>
+            <h3>Maggi India Website</h3>
+            <p style="font-size:11px;color:var(--muted);margin-bottom:12px;">Responsive Maggi-inspired website.</p>
+            <a href="https://github.com/gayatribandagale11/Maggi-Website" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
+            <br><br>
+            <a href="https://gayatribandagale11.github.io/Maggi-Website/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Live Demo</a>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+<div class="container">
+
+    <p class="section-tag">— MY ACHIEVEMENTS</p>
+
+    <h2 class="section-heading">
+        Learning today,<br>
+        achieving <span class="gradient-text">tomorrow.</span>
+    </h2>
+
+    <p class="section-description">
+        Professional certificates, internships and job simulations
+        that reflect my continuous learning and technical growth.
+    </p>
+
+    <div class="certificate-grid">
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-certificate"></i>
+            <div>
+                <small>INTERNSHIP</small>
+                <h3>CodeAlpha</h3>
+                <p>Internship Certificate</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./CodeAlpha Internship Certificate.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-plane"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>British Airways</h3>
+                <p>Data Science Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./British Airways - Data Science Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Deloitte Australia</h3>
+                <p>Data Analytics Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Deloitte Australia - Data Analytics Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-robot"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Tata</h3>
+                <p>GenAI Powered Data Analytics</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Tata - GenAI Powered Data Analytics Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-chart-pie"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Quantium</h3>
+                <p>Data Analytics Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Quantium - Data Analytics Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-brain"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>BCG</h3>
+                <p>GenAI Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./BCG_GenAI.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Deloitte Australia</h3>
+                <p>Cyber Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Deloitte Australia - Cyber Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-lock"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Mastercard</h3>
+                <p>Cybersecurity Job Simulation</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Mastercard - Cybersecurity Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-shield"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Tata</h3>
+                <p>Cybersecurity Analyst</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Tata - Cybersecurity Analyst Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-code"></i>
+            <div>
+                <small>JOB SIMULATION</small>
+                <h3>Skyscanner</h3>
+                <p>Front-End Software Engineering</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Skyscanner - Front-End Software Engineering Job Simulation.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+        <div class="card certificate-card">
+            <i class="fa-solid fa-file-excel"></i>
+            <div>
+                <small>COURSE CERTIFICATE</small>
+                <h3>Microsoft Excel</h3>
+                <p>Excel Certificate</p>
+                <a href="https://gayatribandagale11.github.io/gayatri-portfolio/./Excel Certificate.pdf" target="_blank">View Certificate ↗</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <p class="section-tag ">— CONTACT</p>
+    <h2 class="section-heading ">Let's talk about data,<br>AI and <span class="gradient-text">opportunities.</span></h2>
+    <p class="section-description ">I'm open to internships and entry-level roles in Data Science and Analytics. Feel free to connect with me.</p>
+
+    <div class="contact-grid">
+
+        <div class="contact-left">
+
+            <a href="mailto:gayatribandagale304@gmail.com" class="card contact-item reveal">
+                <i class="fa-solid fa-envelope"></i>
+                <div><small>EMAIL</small><p>gayatribandagale304@gmail.com</p></div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/gayatri-bandagale-843882401" target="_blank" rel="noopener" class="card contact-item reveal">
+                <i class="fa-brands fa-linkedin"></i>
+                <div><small>LINKEDIN</small><p>Gayatri Bandagale</p></div>
+            </a>
+
+            <a href="https://github.com/gayatribandagale11" target="_blank" rel="noopener" class="card contact-item reveal">
+                <i class="fa-brands fa-github"></i>
+                <div><small>GITHUB</small><p>gayatribandagale11</p></div>
+            </a>
+
+        </div>
+
+        <!-- FormSubmit email integration -->
+
+<form class="card contact-form"
+      action="https://formsubmit.co/gayatribandagale304@gmail.com"
+      method="POST">
+
+    <h3>Send a message</h3>
+
+    <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+    <input type="hidden" name="_template" value="table">
+
+    <div class="form-row">
+        <div>
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div>
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+    </div>
+
+    <label>Message</label>
+    <textarea name="message" placeholder="Write your message..." required></textarea>
+
+    <button type="submit" class="primary-btn">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+    </button>
+
+    <p class="form-note">Messages will be sent to my email.</p>
+
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+
+<footer>
+    <div class="footer-content">
+
+        <div>
+            <h3>Gayatri Bandagale</h3>
+            <p>Computer Science Graduate | Aspiring Data Scientist</p>
+        </div>
+
+        <div class="footer-social">
+            <a href="mailto:gayatribandagale304@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/gayatri-bandagale-843882401" target="_blank" rel="noopener">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/gayatribandagale11" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+
+        <p>© 2026 Gayatri Bandagale. All rights reserved.</p>
+
+    </div>
+</footer>
+
+<a href="#home" class="back-top">
+    <i class="fa-solid fa-arrow-up"></i></a>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll("section");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "home";
+
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 180) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navItems.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
